@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ====================================
+   Estilos globales de Troncodrilo
+   Estilo: cartoon pop-art, bordes gruesos, colores vibrantes
+   ==================================== */
+
+@layer base {
+  body {
+    @apply bg-white text-cartoon-dark antialiased;
+  }
+
+  /* Borde estilo cartoon (3px) */
+  .border-3 {
+    border-width: 3px;
+  }
+}
+
+@layer components {
+  /* Botón primario estilo cartoon */
+  .btn-cartoon {
+    @apply inline-flex items-center justify-center
+           py-3 px-6 rounded-xl font-extrabold text-sm uppercase tracking-wider
+           border-3 border-cartoon-dark
+           shadow-cartoon
+           hover:shadow-cartoon-hover hover:translate-x-[2px] hover:translate-y-[2px]
+           active:shadow-none active:translate-x-[4px] active:translate-y-[4px]
+           transition-all duration-150;
+  }
+
+  .btn-cartoon-primary {
+    @apply btn-cartoon bg-cartoon-yellow text-cartoon-dark
+           hover:bg-cartoon-orange hover:text-white;
+  }
+
+  .btn-cartoon-secondary {
+    @apply btn-cartoon bg-cartoon-blue text-white
+           hover:bg-cartoon-purple;
+  }
+
+  .btn-cartoon-danger {
+    @apply btn-cartoon bg-cartoon-red text-white
+           hover:bg-red-700;
+  }
+
+  /* Tarjeta estilo cartoon */
+  .card-cartoon {
+    @apply bg-white border-3 border-cartoon-dark rounded-cartoon
+           shadow-cartoon overflow-hidden;
+  }
+
+  /* Input estilo cartoon */
+  .input-cartoon {
+    @apply w-full py-3 px-4 rounded-xl
+           border-3 border-cartoon-dark
+           font-bold text-cartoon-dark placeholder-gray-400
+           focus:outline-none focus:ring-2 focus:ring-cartoon-blue focus:border-cartoon-blue
+           transition-colors;
+  }
+
+  /* Badge/Etiqueta */
+  .badge-cartoon {
+    @apply inline-flex items-center px-3 py-1
+           rounded-full text-xs font-bold uppercase
+           border-2 border-cartoon-dark;
+  }
+
+  /* Sección con fondo de patrón */
+  .section-pattern {
+    background-image: radial-gradient(circle, #e5e7eb 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+}
+
+/* Animación para el hero */
+@keyframes blob {
+  0%, 100% {
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  }
+  50% {
+    border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+  }
+}
+
+.animate-blob {
+  animation: blob 7s infinite;
+}
+
+/* Scrollbar personalizado */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2d3436;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}

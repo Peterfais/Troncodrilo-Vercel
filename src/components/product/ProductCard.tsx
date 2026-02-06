@@ -1,0 +1,92 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import type { WooProduct } from "@/types/woocommerce";
+import { formatPrice, stripHtml, truncateText, placeholderImage } from "@/lib/utils";
+import { useCart } from "@/context/CartContext";
+
+interface ProductCardProps {
+  product: WooProduct;
+}
+
+export default function ProductCard({ product }: ProductCardProps) {
+  const { addItem } = useCart();
+  const mainImage = product.images[0];
+  const isOutOfStock = product.stock_status === "outofstock";
+
+  return (
+    <div className="group bg-white border-3 border-cartoon-dark rounded-cartoon overflow-hidden shadow-cartoon hover:shadow-cartoon-hover hover:translate-x-[2px] hover:translate-y-[2px] transition-all duration-200">
+      {/* Imagen */}
+      <Link href={`/producto/${product.slug}`} className="block relative aspect-square overflow-hidden bg-gray-50">
+        <Image
+          src={mainImage?.src || placeholderImage(400, 400)}
+          alt={mainImage?.alt || product.name}
+          fill
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+          className="object-cover group-hover:scale-105 transition-transform duration-300"
+        />
+
+        {/* Badges */}
+        <div className="absolute top-3 left-3 flex flex-col gap-2">
+          {product.on_sale && (
+            <span className="bg-cartoon-red text-white text-xs font-bold px-3 py-1 rounded-full border-2 border-cartoon-dark shadow-cartoon-hover">
+              OFERTA
+            </span>
+          )}
+          {isOutOfStock && (
+            <span className="bg-gray-800 text-white text-xs font-bold px-3 py-1 rounded-full border-2 border-cartoon-dark">
+              AGOTADO
+            </span>
+          )}
+        </div>
+      </Link>
+
+      {/* Info */}
+      <div className="p-4">
+        <Link href={`/producto/${product.slug}`}>
+          <h3 className="font-bold text-cartoon-dark text-lg leading-tight hover:text-cartoon-pink transition-colors">
+            {product.name}
+          </h3>
+        </Link>
+
+        {product.short_description && (
+          <p className="text-gray-500 text-sm mt-1">
+            {truncateText(stripHtml(product.short_description), 60)}
+          </p>
+        )}
+
+        {/* Precio */}
+        <div className="mt-3 flex items-center gap-2">
+          {product.on_sale && product.regular_price ? (
+            <>
+              <span className="text-gray-400 line-through text-sm">
+                {formatPrice(product.regular_price)}
+              </span>
+              <span className="text-cartoon-red font-extrabold text-lg">
+                {formatPrice(product.sale_price || product.price)}
+              </span>
+            </>
+          ) : (
+            <span className="text-cartoon-dark font-extrabold text-lg">
+              {formatPrice(product.price)}
+            </span>
+          )}
+        </div>
+
+        {/* Botón añadir */}
+        <button
+          onClick={() => addItem(product)}
+          disabled={isOutOfStock}
+          className={`mt-3 w-full py-2.5 px-4 rounded-xl font-bold text-sm uppercase tracking-wider border-2 border-cartoon-dark transition-all duration-200 ${
+            isOutOfStock
+              ? "bg-gray-200 text-gray-400 cursor-not-allowed"
+              : "bg-cartoon-yellow text-cartoon-dark shadow-cartoon-hover hover:bg-cartoon-orange hover:text-white hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none active:translate-x-[2px] active:translate-y-[2px]"
+          }`}
+        >
+          {isOutOfStock ? "Agotado" : "Añadir al carrito"}
+        </button>
+      </div>
+    </div>
+  );
+}

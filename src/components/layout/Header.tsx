@@ -1,41 +1,70 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import Image from "next/image";
+import { useState, useEffect, useRef } from "react";
 import { useCart } from "@/context/CartContext";
 
 export default function Header() {
   const { itemCount, toggleCart } = useCart();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const lastScrollY = useRef(0);
+
+  // Esconder header al bajar, mostrar al subir
+  useEffect(() => {
+    function onScroll() {
+      const currentY = window.scrollY;
+      if (currentY > lastScrollY.current && currentY > 80) {
+        setHidden(true);
+        setMobileMenuOpen(false);
+      } else {
+        setHidden(false);
+      }
+      lastScrollY.current = currentY;
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <header className="sticky top-0 z-50 bg-white border-b-4 border-cartoon-dark">
+    <header
+      className={`sticky top-0 z-50 bg-white border-b-4 border-cartoon-dark transition-transform duration-300 ${
+        hidden ? "-translate-y-full" : "translate-y-0"
+      }`}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 sm:h-20">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 group">
-            <span className="text-2xl sm:text-3xl font-extrabold text-cartoon-dark tracking-tight group-hover:text-cartoon-green transition-colors">
-              TRONCODRILO
-            </span>
+          <Link href="/" className="flex items-center gap-2">
+            <Image
+              src="/images/logo.png"
+              alt="Troncodrilo"
+              width={180}
+              height={50}
+              className="h-10 sm:h-12 w-auto"
+              priority
+            />
           </Link>
 
           {/* Navegación desktop */}
           <nav className="hidden md:flex items-center gap-8">
             <Link
               href="/"
-              className="text-sm font-bold uppercase tracking-wider text-cartoon-dark hover:text-cartoon-pink transition-colors"
+              className="text-sm font-bold uppercase tracking-wider text-cartoon-dark hover:text-cartoon-green transition-colors"
             >
               Inicio
             </Link>
             <Link
               href="/tienda"
-              className="text-sm font-bold uppercase tracking-wider text-cartoon-dark hover:text-cartoon-pink transition-colors"
+              className="text-sm font-bold uppercase tracking-wider text-cartoon-dark hover:text-cartoon-green transition-colors"
             >
               Tienda
             </Link>
             <Link
               href="/sobre-nosotros"
-              className="text-sm font-bold uppercase tracking-wider text-cartoon-dark hover:text-cartoon-pink transition-colors"
+              className="text-sm font-bold uppercase tracking-wider text-cartoon-dark hover:text-cartoon-green transition-colors"
             >
               Nosotros
             </Link>
@@ -46,7 +75,7 @@ export default function Header() {
             {/* Botón carrito */}
             <button
               onClick={toggleCart}
-              className="relative p-2 text-cartoon-dark hover:text-cartoon-pink transition-colors"
+              className="relative p-2 text-cartoon-dark hover:text-cartoon-green transition-colors"
               aria-label="Abrir carrito"
             >
               <svg
@@ -63,7 +92,7 @@ export default function Header() {
                 />
               </svg>
               {itemCount > 0 && (
-                <span className="absolute -top-1 -right-1 bg-cartoon-pink text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center border-2 border-cartoon-dark">
+                <span className="absolute -top-1 -right-1 bg-cartoon-green text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center border-2 border-cartoon-dark">
                   {itemCount}
                 </span>
               )}
@@ -108,21 +137,21 @@ export default function Header() {
               <Link
                 href="/"
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-sm font-bold uppercase tracking-wider text-cartoon-dark hover:text-cartoon-pink transition-colors"
+                className="text-sm font-bold uppercase tracking-wider text-cartoon-dark hover:text-cartoon-green transition-colors"
               >
                 Inicio
               </Link>
               <Link
                 href="/tienda"
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-sm font-bold uppercase tracking-wider text-cartoon-dark hover:text-cartoon-pink transition-colors"
+                className="text-sm font-bold uppercase tracking-wider text-cartoon-dark hover:text-cartoon-green transition-colors"
               >
                 Tienda
               </Link>
               <Link
                 href="/sobre-nosotros"
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-sm font-bold uppercase tracking-wider text-cartoon-dark hover:text-cartoon-pink transition-colors"
+                className="text-sm font-bold uppercase tracking-wider text-cartoon-dark hover:text-cartoon-green transition-colors"
               >
                 Nosotros
               </Link>

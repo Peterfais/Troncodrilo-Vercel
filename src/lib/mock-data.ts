@@ -87,7 +87,10 @@ export const MOCK_PRODUCTS: WooProduct[] = [
     price: "29.95",
     regular_price: "29.95",
     short_description: "<p>El clásico cocodrilo con gafas de sol. Puro estilo.</p>",
-    images: [{ id: 1, src: "https://placehold.co/600x600/4ECDC4/2D3436?text=Croco+Vibes", name: "Croco Vibes", alt: "Camiseta Croco Vibes" }],
+    images: [
+      { id: 1, src: "https://placehold.co/600x600/2D8B4E/FFFFFF?text=Croco+Vibes", name: "Croco Vibes", alt: "Camiseta Croco Vibes" },
+      { id: 101, src: "https://placehold.co/600x600/6D4C2A/FFFFFF?text=Croco+Vibes%0AModelo", name: "Croco Vibes Modelo", alt: "Camiseta Croco Vibes - Modelo" },
+    ],
   }),
   createMockProduct({
     id: 2,
@@ -98,7 +101,10 @@ export const MOCK_PRODUCTS: WooProduct[] = [
     sale_price: "24.95",
     on_sale: true,
     short_description: "<p>Dinosaurio de fiesta. Para los que no paran.</p>",
-    images: [{ id: 2, src: "https://placehold.co/600x600/FF6B9D/FFFFFF?text=Dino+Party", name: "Dino Party", alt: "Camiseta Dino Party" }],
+    images: [
+      { id: 2, src: "https://placehold.co/600x600/6D4C2A/FFFFFF?text=Dino+Party", name: "Dino Party", alt: "Camiseta Dino Party" },
+      { id: 102, src: "https://placehold.co/600x600/2D8B4E/FFFFFF?text=Dino+Party%0AModelo", name: "Dino Party Modelo", alt: "Camiseta Dino Party - Modelo" },
+    ],
   }),
   createMockProduct({
     id: 3,
@@ -107,7 +113,10 @@ export const MOCK_PRODUCTS: WooProduct[] = [
     price: "27.95",
     regular_price: "27.95",
     short_description: "<p>Gato con actitud. El diseño favorito de todos.</p>",
-    images: [{ id: 3, src: "https://placehold.co/600x600/A855F7/FFFFFF?text=Cat+Cartoon", name: "Cat Cartoon", alt: "Camiseta Cat Cartoon" }],
+    images: [
+      { id: 3, src: "https://placehold.co/600x600/2D8B4E/FFFFFF?text=Cat+Cartoon", name: "Cat Cartoon", alt: "Camiseta Cat Cartoon" },
+      { id: 103, src: "https://placehold.co/600x600/8B6914/FFFFFF?text=Cat+Cartoon%0AModelo", name: "Cat Cartoon Modelo", alt: "Camiseta Cat Cartoon - Modelo" },
+    ],
   }),
   createMockProduct({
     id: 4,
@@ -116,7 +125,10 @@ export const MOCK_PRODUCTS: WooProduct[] = [
     price: "29.95",
     regular_price: "29.95",
     short_description: "<p>Zorro urbano con estilo streetwear.</p>",
-    images: [{ id: 4, src: "https://placehold.co/600x600/FF8C42/FFFFFF?text=Urban+Fox", name: "Urban Fox", alt: "Camiseta Urban Fox" }],
+    images: [
+      { id: 4, src: "https://placehold.co/600x600/8B6914/FFFFFF?text=Urban+Fox", name: "Urban Fox", alt: "Camiseta Urban Fox" },
+      { id: 104, src: "https://placehold.co/600x600/2D8B4E/FFFFFF?text=Urban+Fox%0AModelo", name: "Urban Fox Modelo", alt: "Camiseta Urban Fox - Modelo" },
+    ],
   }),
   createMockProduct({
     id: 5,
@@ -126,7 +138,10 @@ export const MOCK_PRODUCTS: WooProduct[] = [
     regular_price: "32.95",
     short_description: "<p>Conejo astronauta. Para los soñadores.</p>",
     categories: [MOCK_CATEGORIES[1]],
-    images: [{ id: 5, src: "https://placehold.co/600x600/51E898/2D3436?text=Astro+Bunny", name: "Astro Bunny", alt: "Camiseta Astro Bunny" }],
+    images: [
+      { id: 5, src: "https://placehold.co/600x600/4CAF50/FFFFFF?text=Astro+Bunny", name: "Astro Bunny", alt: "Camiseta Astro Bunny" },
+      { id: 105, src: "https://placehold.co/600x600/6D4C2A/FFFFFF?text=Astro+Bunny%0AModelo", name: "Astro Bunny Modelo", alt: "Camiseta Astro Bunny - Modelo" },
+    ],
   }),
   createMockProduct({
     id: 6,
@@ -135,7 +150,10 @@ export const MOCK_PRODUCTS: WooProduct[] = [
     price: "27.95",
     regular_price: "27.95",
     short_description: "<p>Panda pixelado. Retro meets cartoon.</p>",
-    images: [{ id: 6, src: "https://placehold.co/600x600/FFE66D/2D3436?text=Pixel+Panda", name: "Pixel Panda", alt: "Camiseta Pixel Panda" }],
+    images: [
+      { id: 6, src: "https://placehold.co/600x600/6D4C2A/FFFFFF?text=Pixel+Panda", name: "Pixel Panda", alt: "Camiseta Pixel Panda" },
+      { id: 106, src: "https://placehold.co/600x600/4CAF50/FFFFFF?text=Pixel+Panda%0AModelo", name: "Pixel Panda Modelo", alt: "Camiseta Pixel Panda - Modelo" },
+    ],
   }),
   createMockProduct({
     id: 7,
@@ -146,7 +164,10 @@ export const MOCK_PRODUCTS: WooProduct[] = [
     sale_price: "24.95",
     on_sale: true,
     short_description: "<p>Lobo skater. Libertad sobre ruedas.</p>",
-    images: [{ id: 7, src: "https://placehold.co/600x600/FF6B6B/FFFFFF?text=Skate+Wolf", name: "Skate Wolf", alt: "Camiseta Skate Wolf" }],
+    images: [
+      { id: 7, src: "https://placehold.co/600x600/2D8B4E/FFFFFF?text=Skate+Wolf", name: "Skate Wolf", alt: "Camiseta Skate Wolf" },
+      { id: 107, src: "https://placehold.co/600x600/8B6914/FFFFFF?text=Skate+Wolf%0AModelo", name: "Skate Wolf Modelo", alt: "Camiseta Skate Wolf - Modelo" },
+    ],
   }),
   createMockProduct({
     id: 8,
@@ -156,7 +177,10 @@ export const MOCK_PRODUCTS: WooProduct[] = [
     regular_price: "29.95",
     short_description: "<p>Tucán tropical. Color y buena vibra.</p>",
     categories: [MOCK_CATEGORIES[2]],
-    images: [{ id: 8, src: "https://placehold.co/600x600/4ECDC4/2D3436?text=Tropical+Toucan", name: "Tropical Toucan", alt: "Camiseta Tropical Toucan" }],
+    images: [
+      { id: 8, src: "https://placehold.co/600x600/4CAF50/2D3436?text=Tropical+Toucan", name: "Tropical Toucan", alt: "Camiseta Tropical Toucan" },
+      { id: 108, src: "https://placehold.co/600x600/6D4C2A/FFFFFF?text=Tropical+Toucan%0AModelo", name: "Tropical Toucan Modelo", alt: "Camiseta Tropical Toucan - Modelo" },
+    ],
   }),
 ];
 

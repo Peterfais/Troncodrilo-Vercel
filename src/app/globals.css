@@ -31,13 +31,13 @@
   }
 
   .btn-cartoon-primary {
-    @apply btn-cartoon bg-cartoon-yellow text-cartoon-dark
-           hover:bg-cartoon-orange hover:text-white;
+    @apply btn-cartoon bg-cartoon-green text-white
+           hover:bg-cartoon-brown;
   }
 
   .btn-cartoon-secondary {
-    @apply btn-cartoon bg-cartoon-blue text-white
-           hover:bg-cartoon-purple;
+    @apply btn-cartoon bg-cartoon-brown text-white
+           hover:bg-cartoon-brown-light;
   }
 
   .btn-cartoon-danger {
@@ -56,7 +56,7 @@
     @apply w-full py-3 px-4 rounded-xl
            border-3 border-cartoon-dark
            font-bold text-cartoon-dark placeholder-gray-400
-           focus:outline-none focus:ring-2 focus:ring-cartoon-blue focus:border-cartoon-blue
+           focus:outline-none focus:ring-2 focus:ring-cartoon-green focus:border-cartoon-green
            transition-colors;
   }
 

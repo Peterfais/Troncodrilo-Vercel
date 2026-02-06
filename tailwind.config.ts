@@ -41,7 +41,10 @@ const config: Config = {
           orange: "#FF8C42",
           purple: "#A855F7",
           red: "#FF6B6B",
-          green: "#51E898",
+          green: "#2D8B4E",       // Verde Troncodrilo (principal)
+          "green-light": "#4CAF50", // Verde claro
+          brown: "#6D4C2A",       // Marrón Troncodrilo (secundario)
+          "brown-light": "#8B6914", // Marrón claro / dorado
           dark: "#2D3436",
         },
       },

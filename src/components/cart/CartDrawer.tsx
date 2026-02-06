@@ -34,13 +34,13 @@ export default function CartDrawer() {
       >
         <div className="flex flex-col h-full">
           {/* Cabecera */}
-          <div className="flex items-center justify-between p-4 border-b-3 border-cartoon-dark bg-cartoon-yellow">
-            <h2 className="text-xl font-extrabold text-cartoon-dark">
+          <div className="flex items-center justify-between p-4 border-b-3 border-cartoon-dark bg-cartoon-green">
+            <h2 className="text-xl font-extrabold text-white">
               Tu Carrito ({itemCount})
             </h2>
             <button
               onClick={closeCart}
-              className="p-2 text-cartoon-dark hover:text-cartoon-red transition-colors"
+              className="p-2 text-white hover:text-cartoon-red transition-colors"
               aria-label="Cerrar carrito"
             >
               <svg
@@ -70,7 +70,7 @@ export default function CartDrawer() {
                 <Link
                   href="/tienda"
                   onClick={closeCart}
-                  className="inline-block mt-4 bg-cartoon-blue text-white font-bold py-2 px-6 rounded-xl border-2 border-cartoon-dark shadow-cartoon-hover hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px] transition-all"
+                  className="inline-block mt-4 bg-cartoon-green text-white font-bold py-2 px-6 rounded-xl border-2 border-cartoon-dark shadow-cartoon-hover hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px] transition-all"
                 >
                   Ir a la tienda
                 </Link>
@@ -201,7 +201,7 @@ export default function CartDrawer() {
               <Link
                 href="/checkout"
                 onClick={closeCart}
-                className="block w-full text-center py-3 px-4 bg-cartoon-green text-cartoon-dark font-extrabold text-lg rounded-xl border-3 border-cartoon-dark shadow-cartoon hover:shadow-cartoon-hover hover:translate-x-[2px] hover:translate-y-[2px] transition-all uppercase tracking-wider"
+                className="block w-full text-center py-3 px-4 bg-cartoon-green text-white font-extrabold text-lg rounded-xl border-3 border-cartoon-dark shadow-cartoon hover:shadow-cartoon-hover hover:translate-x-[2px] hover:translate-y-[2px] transition-all uppercase tracking-wider"
               >
                 Finalizar Compra
               </Link>

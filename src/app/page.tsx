@@ -15,22 +15,22 @@ export default async function HomePage() {
           HERO SECTION
           Sección principal con estilo cartoon vibrante
           ==================================== */}
-      <section className="relative overflow-hidden bg-cartoon-yellow">
+      <section className="relative overflow-hidden bg-cartoon-green">
         {/* Formas decorativas de fondo */}
         <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute -top-20 -left-20 w-72 h-72 bg-cartoon-pink rounded-full opacity-30 animate-blob" />
-          <div className="absolute top-40 -right-20 w-96 h-96 bg-cartoon-blue rounded-full opacity-20 animate-blob" style={{ animationDelay: "2s" }} />
-          <div className="absolute -bottom-20 left-1/3 w-80 h-80 bg-cartoon-green rounded-full opacity-25 animate-blob" style={{ animationDelay: "4s" }} />
+          <div className="absolute -top-20 -left-20 w-72 h-72 bg-cartoon-brown rounded-full opacity-30 animate-blob" />
+          <div className="absolute top-40 -right-20 w-96 h-96 bg-cartoon-green-light rounded-full opacity-20 animate-blob" style={{ animationDelay: "2s" }} />
+          <div className="absolute -bottom-20 left-1/3 w-80 h-80 bg-cartoon-brown-light rounded-full opacity-25 animate-blob" style={{ animationDelay: "4s" }} />
           {/* Patrón de puntos */}
           <div className="absolute inset-0 section-pattern opacity-10" />
         </div>
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-32">
           <div className="text-center">
-            <h1 className="font-display text-5xl sm:text-7xl lg:text-8xl font-extrabold text-cartoon-dark leading-tight">
+            <h1 className="font-display text-5xl sm:text-7xl lg:text-8xl font-extrabold text-white leading-tight drop-shadow-[3px_3px_0px_rgba(0,0,0,0.3)]">
               TRONCODRILO
             </h1>
-            <p className="mt-4 text-xl sm:text-2xl font-bold text-cartoon-dark/70 max-w-2xl mx-auto">
+            <p className="mt-4 text-xl sm:text-2xl font-bold text-white/80 max-w-2xl mx-auto">
               Arte cartoon hecho ropa. Camisetas con personalidad, diseño
               y mucho rollo.
             </p>
@@ -140,7 +140,7 @@ export default async function HomePage() {
           ==================================== */}
       <section className="bg-cartoon-dark text-white py-16 sm:py-24">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="font-display text-4xl sm:text-5xl font-extrabold text-cartoon-yellow mb-4">
+          <h2 className="font-display text-4xl sm:text-5xl font-extrabold text-cartoon-green-light mb-4">
             Únete a la manada
           </h2>
           <p className="text-gray-300 text-lg mb-8 max-w-2xl mx-auto">
@@ -153,7 +153,7 @@ export default async function HomePage() {
               placeholder="tu@email.com"
               className="input-cartoon flex-1 text-center sm:text-left"
             />
-            <button className="btn-cartoon bg-cartoon-pink text-white hover:bg-cartoon-purple whitespace-nowrap">
+            <button className="btn-cartoon bg-cartoon-green text-white hover:bg-cartoon-green-light whitespace-nowrap">
               Suscribirme
             </button>
           </div>
